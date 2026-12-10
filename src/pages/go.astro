@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteNav from "../components/SiteNav.astro";
+import Hero from "../components/Hero.astro";
+import SectionNav from "../components/SectionNav.astro";
+import RegexTable from "../components/RegexTable.astro";
+import GoRecipes from "../components/GoRecipes.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { goRegexCategories } from "../data/goRegex";
+import { pdfPath } from "../data/pdfs";
+
+const navItems = [
+  { id: "regexp-methods", label: "regexp methods" },
+  { id: "re2-syntax", label: "RE2 syntax" },
+  { id: "recipes", label: "Code recipes" },
+];
+---
+
+<Layout
+  title="Go Regex Cheat Sheet — regexp and RE2"
+  description="A Go regexp reference covering raw strings, matching, capture groups, replacements, and RE2 limitations. Includes runnable examples and a printable PDF."
+>
+  <SiteNav />
+  <Hero
+    badge="Go regexp Reference"
+    title="Go Regex Cheat Sheet"
+    subtitle="Search, capture, and replace text with Go’s standard regexp package. Learn raw string syntax and the limits of RE2."
+  />
+  <SectionNav items={navItems} />
+  <main id="main-content" class="container-wide main">
+    <p class="mb-8 text-sm text-muted">
+      <a class="font-semibold text-accent underline" href={pdfPath("go")} download>Download the Go regex cheat sheet PDF</a>
+      <span aria-hidden="true"> · </span>
+      <a class="font-semibold text-accent underline" href="https://pkg.go.dev/regexp">Go regexp documentation</a>
+    </p>
+    {goRegexCategories.map((category) => <RegexTable category={category} />)}
+    <GoRecipes />
+  </main>
+  <SiteFooter />
+</Layout>
+
+<style>
+  .main {
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-xl);
+  }
+</style>
