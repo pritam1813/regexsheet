@@ -28,6 +28,15 @@ Regex patterns and descriptions are stored in the `src/data/` directory. When ma
 3. **⚠️ Important:** Any data-related changes *must* be verified by running the PDF generation process and checking the generated PDFs to ensure the formatting and content remain correct. (`npm run build:pdfs`)
 4. **Run the test suite** to ensure your regex syntax compiles and evaluates correctly across different language runtimes.
 
+### Adding a New Language or Tool
+
+When adding a brand-new language or tool guide (use `src/pages/go.astro` or `src/pages/python.astro` as a reference):
+
+1. Create the data file (`src/data/<lang>Regex.ts`), recipes component (`src/components/<Lang>Recipes.astro`), and page (`src/pages/<lang>.astro`) with a Pro Tip callout, `<FaqSection />`, and `NavCard` links.
+2. Wire the new route into `src/components/Hero.astro` (`routeInfoMap`), `src/components/SiteNav.astro`, `src/components/SiteFooter.astro`, `src/data/regex.ts` (`allGuides`), `src/data/pdfs.ts`, `scripts/build-pdf.ts`, and `public/llms.txt`.
+3. Regenerate the PDF with `npm run build:pdfs` and verify the site builds cleanly with `npm run build`.
+4. **Tests for CLI languages:** If the language has a CLI runtime (e.g., Rust, PHP, Ruby, Kotlin), please add a test runner in `scripts/tests/<lang>.ts` (use `scripts/tests/go.ts` as a template) and wire it into `package.json` (`test:all`). *(For GUI/editor tools without a CLI, manual verification is fine. If you're unsure about wiring up CI/Docker for a new runtime, open the PR anyway and note it — maintainers can help finish that part.)*
+
 ### Testing
 
 RegexSheet includes a test suite that dynamically evaluates the regex definitions against native language runtimes to ensure correctness.

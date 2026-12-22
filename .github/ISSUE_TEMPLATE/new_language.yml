@@ -7,6 +7,8 @@ body:
     attributes:
       value: |
         Thanks for helping expand RegexSheet! Before requesting or working on a new language/tool, please search existing issues to see if it's already being tracked.
+
+        > **Submitting a PR?** See `CONTRIBUTING.md` for the full checklist. For languages with a CLI runtime (Rust, PHP, Ruby, etc.), please also add a test script in `scripts/tests/<lang>.ts` (see `scripts/tests/go.ts` as a template). Unsure about CI/Docker setup? Open the PR anyway and let us know — maintainers can help wire that up!
   - type: input
     id: language
     attributes:
