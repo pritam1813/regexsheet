@@ -70,6 +70,18 @@ export const pdfCheatSheets: PdfCheatSheet[] = [
     targetPage: "/java",
   },
   {
+    title: "Go Regex Cheat Sheet",
+    lang: "Go",
+    slug: "go",
+    icon: "🔹",
+    badge: "Go regexp / RE2",
+    description: "Go regexp matching, capture groups, replacement strings, raw literals, and RE2 limitations.",
+    highlights: ["Go regexp methods", "Raw strings", "RE2 limits"],
+    pages: "2 Pages",
+    fileSizeEstimate: "A4 / Letter",
+    targetPage: "/go",
+  },
+  {
     title: "R Regex Cheat Sheet",
     lang: "R",
     slug: "r",

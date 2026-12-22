@@ -325,6 +325,7 @@ export const allGuides: GuideLink[] = [
   { href: "/python", title: "Python", label: "Python regex cheat sheet", icon: "🐍" },
   { href: "/csharp", title: "C#", label: "C# regex cheat sheet", icon: "🔷" },
   { href: "/java", title: "Java", label: "Java regex cheat sheet", icon: "☕" },
+  { href: "/go", title: "Go", label: "Go regex cheat sheet", icon: "🔹" },
   { href: "/r", title: "R", label: "R regex cheat sheet", icon: "📊" },
   { href: "/sql", title: "SQL", label: "SQL regex cheat sheet", icon: "🗄️" },
   { href: "/perl", title: "Perl", label: "Perl regex cheat sheet", icon: "🐪" },
