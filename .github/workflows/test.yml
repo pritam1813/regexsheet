@@ -25,6 +25,9 @@ jobs:
     - name: Build Site
       run: npm run build
 
+    - name: Install R
+      run: sudo apt-get update && sudo apt-get install -y --no-install-recommends r-base-core r-cran-stringr
+
     - name: Run Multi-Language Test Suite
-      # ubuntu-latest comes pre-installed with Python, Java, .NET, Perl, R, and Grep!
+      # ubuntu-latest comes pre-installed with Python, Java, Go, .NET, Perl, and Grep; R is installed above.
       run: npm run test:all

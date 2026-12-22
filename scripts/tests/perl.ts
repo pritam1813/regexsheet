@@ -2,13 +2,10 @@ import { execSync } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
 import { perlRegexCategories } from "../../src/data/perlRegex";
-import { hasCLI, report } from "./utils";
+import { requireCLI, report } from "./utils";
 
 console.log("Testing Perl...");
-if (!hasCLI("perl --version")) {
-  console.log("  ⚠️ Perl CLI not found, skipping.");
-  process.exit(0);
-}
+requireCLI("Perl", "perl --version");
 
 const tempDir = path.join(process.cwd(), "temp_regex_tests");
 if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true });

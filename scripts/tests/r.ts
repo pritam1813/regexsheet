@@ -2,13 +2,10 @@ import { execSync } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
 import { rRegexCategories } from "../../src/data/rRegex";
-import { hasCLI, report } from "./utils";
+import { requireCLI, report } from "./utils";
 
 console.log("Testing R...");
-if (!hasCLI("Rscript --version")) {
-  console.log("  ⚠️ Rscript CLI not found, skipping.");
-  process.exit(0);
-}
+requireCLI("Rscript", "Rscript --version");
 
 const tempDir = path.join(process.cwd(), "temp_regex_tests");
 if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true });

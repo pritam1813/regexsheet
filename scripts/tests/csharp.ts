@@ -2,13 +2,10 @@ import { execSync } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
 import { csharpRegexCategories } from "../../src/data/csharpRegex";
-import { hasCLI, report } from "./utils";
+import { requireCLI, report } from "./utils";
 
 console.log("Testing C#...");
-if (!hasCLI("dotnet --version")) {
-  console.log("  ⚠️ dotnet CLI not found, skipping.");
-  process.exit(0);
-}
+requireCLI("dotnet", "dotnet --version");
 
 const tempDir = path.join(process.cwd(), "temp_regex_tests");
 const csProjPath = path.join(tempDir, "RegexTests");
@@ -18,6 +15,10 @@ if (!fs.existsSync(csProjPath)) {
   try {
     execSync(`dotnet new console -o ${csProjPath}`, { stdio: 'ignore' });
   } catch (e) {
+    if (process.env.CI) {
+      console.error("  ❌ Failed to create dotnet console project in CI.");
+      process.exit(1);
+    }
     console.log("  ⚠️ Failed to create dotnet console project, skipping C#.");
     process.exit(0);
   }

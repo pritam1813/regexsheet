@@ -1,12 +1,9 @@
 import { execSync } from "child_process";
 import { grepRegexCategories } from "../../src/data/grepRegex";
-import { hasCLI, report, escapeForCode } from "./utils";
+import { requireCLI, report, escapeForCode } from "./utils";
 
 console.log("Testing Grep...");
-if (!hasCLI("grep --version")) {
-  console.log("  ⚠️ Grep CLI not found, skipping.");
-  process.exit(0);
-}
+requireCLI("Grep", "grep --version");
 
 let passed = 0;
 let failed = 0;

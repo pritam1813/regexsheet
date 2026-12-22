@@ -9,6 +9,19 @@ export function hasCLI(command: string): boolean {
   }
 }
 
+export function requireCLI(label: string, commands: string | string[]): string {
+  const list = Array.isArray(commands) ? commands : [commands];
+  for (const cmd of list) {
+    if (hasCLI(cmd)) return cmd.split(" ")[0];
+  }
+  if (process.env.CI) {
+    console.error(`  ❌ ${label} CLI not found in CI environment.`);
+    process.exit(1);
+  }
+  console.log(`  ⚠️ ${label} CLI not found, skipping (local environment).`);
+  process.exit(0);
+}
+
 export function report(lang: string, passed: number, failed: number) {
   console.log(`\n--- ${lang} Results ---`);
   console.log(`✅ Passed: ${passed}`);

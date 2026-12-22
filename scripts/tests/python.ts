@@ -2,18 +2,10 @@ import { execSync } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
 import { pythonRegexCategories } from "../../src/data/pythonRegex";
-import { hasCLI, report } from "./utils";
+import { requireCLI, report } from "./utils";
 
 console.log("Testing Python...");
-let pyCommand = "python";
-if (!hasCLI("python --version")) {
-  if (hasCLI("python3 --version")) {
-    pyCommand = "python3";
-  } else {
-    console.log("  ⚠️ Python CLI not found, skipping.");
-    process.exit(0);
-  }
-}
+const pyCommand = requireCLI("Python", ["python --version", "python3 --version"]);
 
 const tempDir = path.join(process.cwd(), "temp_regex_tests");
 if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir);

@@ -2,13 +2,10 @@ import { execSync } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
 import { goRegexCategories, goRecipes } from "../../src/data/goRegex";
-import { hasCLI, report } from "./utils";
+import { requireCLI, report } from "./utils";
 
 console.log("Testing Go...");
-if (!hasCLI("go version")) {
-  console.log("  ⚠️ Go CLI not found, skipping.");
-  process.exit(0);
-}
+requireCLI("Go", "go version");
 
 const tempDir = path.join(process.cwd(), "temp_regex_tests", "go_test");
 fs.mkdirSync(tempDir, { recursive: true });

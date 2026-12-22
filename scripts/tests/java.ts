@@ -2,13 +2,10 @@ import { execSync } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
 import { javaRegexCategories } from "../../src/data/javaRegex";
-import { hasCLI, report, escapeForCode } from "./utils";
+import { requireCLI, report, escapeForCode } from "./utils";
 
 console.log("Testing Java...");
-if (!hasCLI("java --version")) {
-  console.log("  ⚠️ Java CLI not found, skipping.");
-  process.exit(0);
-}
+requireCLI("Java", "java --version");
 
 const tempDir = path.join(process.cwd(), "temp_regex_tests");
 if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir);
