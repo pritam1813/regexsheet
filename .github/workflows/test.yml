@@ -20,7 +20,10 @@ jobs:
         cache: 'npm'
         
     - name: Install Node Dependencies
-      run: npm install
+      run: npm ci
+
+    - name: Build Site
+      run: npm run build
 
     - name: Run Multi-Language Test Suite
       # ubuntu-latest comes pre-installed with Python, Java, .NET, Perl, R, and Grep!

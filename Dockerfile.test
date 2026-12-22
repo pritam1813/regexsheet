@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y \
     perl \
     r-base \
     default-jdk \
+    golang-go \
     grep \
     && rm -rf /var/lib/apt/lists/*
 

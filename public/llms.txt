@@ -13,6 +13,7 @@
 - [Python Regex Guide](https://regexsheet.com/python): Python `re` module functions, Match objects, flags, named groups, and code recipes.
 - [JavaScript Regex Guide](https://regexsheet.com/javascript): RegExp object, `matchAll`, String methods, and JS flags (g, i, m, y, u, v).
 - [Java Regex Guide](https://regexsheet.com/java): `java.util.regex` Pattern, Matcher, and group handling.
+- [Go Regex Guide](https://regexsheet.com/go): Go `regexp` package, RE2 syntax and limitations, raw strings, named captures, and code recipes.
 - [C# Regex Guide](https://regexsheet.com/csharp): .NET `System.Text.RegularExpressions`, Match/Group APIs, and RegexOptions.
 - [SQL Regex Guide](https://regexsheet.com/sql): REGEXP_LIKE, REGEXP_SUBSTR, REGEXP_REPLACE, PostgreSQL POSIX operators, MySQL RLIKE, BigQuery, Snowflake, and T-SQL.
 - [R Regex Guide](https://regexsheet.com/r): Base R and stringr pattern matching.

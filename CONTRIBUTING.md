@@ -49,6 +49,7 @@ The test scripts automatically detect available CLI tools and will gracefully sk
 - **Node.js** (>= 22.12.0, for JavaScript tests and running the test suite)
 - **Python** (`python` or `python3` for Python tests)
 - **Java** (`javac` and `java` for Java tests)
+- **Go** (`go` for Go tests)
 - **.NET SDK** (`dotnet` for C# tests)
 - **R** (`Rscript` for R tests)
 - **Perl** (`perl` for Perl tests)
