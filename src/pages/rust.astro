@@ -1,0 +1,81 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteNav from "../components/SiteNav.astro";
+import Hero from "../components/Hero.astro";
+import SectionNav from "../components/SectionNav.astro";
+import RegexTable from "../components/RegexTable.astro";
+import RustRecipes from "../components/RustRecipes.astro";
+import FaqSection, { type FaqItem } from "../components/FaqSection.astro";
+import NavCard from "../components/NavCard.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { rustRegexCategories } from "../data/rustRegex";
+import { navCards } from "../data/regex";
+
+const navItems = [
+  { id: "regex-methods", label: "Regex methods" },
+  { id: "rust-syntax", label: "Syntax and flags" },
+  { id: "recipes", label: "Code recipes" },
+  { id: "faq", label: "FAQ" },
+  { id: "explore-heading", label: "Other guides" },
+];
+
+const rustFaqs: FaqItem[] = [
+  {
+    question: "Why does find return a byte range?",
+    answer: "Rust strings use UTF-8, so one character can occupy several bytes. Use <code>m.as_str()</code> to get the matched text or <code>&amp;text[m.range()]</code> to slice the same input.",
+  },
+  {
+    question: "Can I use a backreference or lookaround?",
+    answer: "The regex crate rejects both in patterns. Capture the relevant fields and compare them in Rust. In replacement text, <code>$1</code> and <code>$name</code> can still insert a captured value.",
+  },
+  {
+    question: "Is every search linear?",
+    answer: "A single search takes at most O(m × n) time for compiled pattern size m and input length n. With a fixed pattern this is linear in n. Iterating over every match with <code>find_iter</code> or <code>captures_iter</code> can take O(m × n²) in the worst case.",
+  },
+  {
+    question: "Should I use LazyLock or OnceLock?",
+    answer: "For a fixed pattern, <code>LazyLock</code> keeps the initializer with the static. With <code>OnceLock</code> you supply the initializer at the call site. Both reuse the first compiled value, so avoid a single static for patterns that change between calls.",
+  },
+];
+---
+
+<Layout
+  title="Rust Regex Cheat Sheet — regex crate examples"
+  description="Find matches, read named groups and replace text in Rust. Includes inline flags, raw string syntax, runnable recipes and a printable PDF."
+>
+  <SiteNav />
+  <Hero
+    badge="Rust regex crate"
+    title="Rust Regex Cheat Sheet"
+    subtitle="Extract fields from text, reuse a compiled pattern and replace matches with the regex crate."
+  />
+  <SectionNav items={navItems} />
+  <main id="main-content" class="container-wide main">
+    <aside class="mb-8 rounded-lg border border-border border-l-4 border-l-accent bg-surface p-4 shadow-card" aria-labelledby="rust-tip">
+      <strong id="rust-tip">Pro Tip — Compile once before a loop</strong>
+      <p class="mt-2 text-sm text-muted">
+        Add the crate with <code>cargo add regex</code> and import <code>use regex::Regex;</code>.
+        Move <code>Regex::new</code> outside loops that search many lines with the same pattern.
+        The examples use <code>?</code> inside a function that returns <code>Result&lt;(), regex::Error&gt;</code>.{" "}
+        <a class="font-semibold text-accent underline" href="https://docs.rs/regex/" target="_blank" rel="noopener noreferrer">Rust regex documentation</a>
+      </p>
+    </aside>
+    {rustRegexCategories.map((category) => <RegexTable category={category} />)}
+    <RustRecipes />
+    <FaqSection items={rustFaqs} heading="Rust Regex FAQ" subtext="Byte offsets, pattern limits and repeated searches." />
+    <section class="mt-12 scroll-mt-29 border-t border-border pt-8" id="explore-heading" aria-labelledby="explore-heading-title">
+      <h2 class="mb-4 text-xl font-bold" id="explore-heading-title">Explore Other Guides</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {navCards.map((card) => <NavCard card={card} />)}
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</Layout>
+
+<style>
+  .main {
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-xl);
+  }
+</style>

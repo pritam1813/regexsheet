@@ -7,6 +7,7 @@ import { javascriptRegexCategories } from "../src/data/javascriptRegex.ts";
 import { pythonRegexCategories } from "../src/data/pythonRegex.ts";
 import { javaRegexCategories } from "../src/data/javaRegex.ts";
 import { goRegexCategories } from "../src/data/goRegex.ts";
+import { rustRegexCategories } from "../src/data/rustRegex.ts";
 import { rRegexCategories } from "../src/data/rRegex.ts";
 import { csharpRegexCategories } from "../src/data/csharpRegex.ts";
 import { sqlRegexCategories } from "../src/data/sqlRegex.ts";
@@ -21,6 +22,7 @@ const dataMap: Record<string, RegexCategory[]> = {
   python: pythonRegexCategories,
   java: javaRegexCategories,
   go: goRegexCategories,
+  rust: rustRegexCategories,
   r: rRegexCategories,
   csharp: csharpRegexCategories,
   sql: sqlRegexCategories,

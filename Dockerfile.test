@@ -1,9 +1,18 @@
+FROM rust:1-bookworm AS rust
+
 # Start from .NET SDK image since it's the most complex to install manually
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS base
+
+ENV CARGO_HOME=/usr/local/cargo RUSTUP_HOME=/usr/local/rustup
+ENV PATH="/usr/local/cargo/bin:${PATH}"
+COPY --from=rust /usr/local/cargo /usr/local/cargo
+COPY --from=rust /usr/local/rustup /usr/local/rustup
 
 # Update and install all required language runtimes
 RUN apt-get update && apt-get install -y \
     curl \
+    gcc \
+    libc6-dev \
     python3 \
     perl \
     r-base \
