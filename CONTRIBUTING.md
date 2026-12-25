@@ -59,6 +59,7 @@ The test scripts automatically detect available CLI tools and will gracefully sk
 - **Python** (`python` or `python3` for Python tests)
 - **Java** (`javac` and `java` for Java tests)
 - **Go** (`go` for Go tests)
+- **Rust** (Rust 1.80+ with Cargo and the `regex` crate, downloaded on first run)
 - **.NET SDK** (`dotnet` for C# tests)
 - **R** (`Rscript` for R tests)
 - **Perl** (`perl` for Perl tests)

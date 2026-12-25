@@ -82,6 +82,18 @@ export const pdfCheatSheets: PdfCheatSheet[] = [
     targetPage: "/go",
   },
   {
+    title: "Rust Regex Cheat Sheet",
+    lang: "Rust",
+    slug: "rust",
+    icon: "🦀",
+    badge: "Rust regex crate",
+    description: "Match UTF-8 text, extract named groups and replace matches with Rust’s regex crate.",
+    highlights: ["Regex methods", "Raw strings", "Inline flags"],
+    pages: "2 Pages",
+    fileSizeEstimate: "A4 / Letter",
+    targetPage: "/rust",
+  },
+  {
     title: "R Regex Cheat Sheet",
     lang: "R",
     slug: "r",
